@@ -2516,7 +2516,7 @@ function bebe(t,b){if(b.pv){const q=roll(b.pv);return `${q.txt} → ${curar(t,q.
 const itensDe=f=>(f?.equip||[]).map(i=>LIB()[i]).filter(x=>x?.tipo==='item');
 const itUso=(t,x,id)=>t.usoDia?.['it:'+x.id+':'+id]||0;
 function usaItem(t,x,id){const s=LIB()[id],n=(x?.usa||[]).find(u=>u[0]===id)?.[1];if(x?.bebe){soltaItem(t,x.id,'',[t.id]);return}if(!s||n==null||n&&itUso(t,x,id)>=n)return;
-  if(x.consome||x.sob||/pessoal/i.test(s.alcance||'')||s.efeito?.alvo==='self'||areaDe(s.ataque)||s.zona||!s.ataque&&!s.efeito)soltaItem(t,x.id,id,[t.id]);else{U.armado={k:'mag',id,pago:1,it:x.id};draw()}}
+  if(x.consome||x.sob||x.livre||/pessoal/i.test(s.alcance||'')||s.efeito?.alvo==='self'||areaDe(s.ataque)||s.zona||!s.ataque&&!s.efeito)soltaItem(t,x.id,id,[t.id]);else{U.armado={k:'mag',id,pago:1,it:x.id};draw()}}
 function soltaItem(t,it,id,ids){const x=LIB()[it],f=ficha(t);if(!x||!f||x.consome&&(parouTudo(t)||!saca(t,it)))return;const beb=ehPocao(x),j=beb?acMov(t):'';if(emCombate()&&vez()===t&&!(beb?j:x.livre||podePadrao(t))){$('#hint').textContent=beb?'Beber a poção é uma ação de movimento.':'Usar o item é uma ação padrão.';return}
   const g=t.guardar,m=t.meta;t.guardar=0;t.meta=[];log(`<b>${nm(t)}</b> ${beb?'bebe':'usa'} ${esc(x.nome)}${x.bebe?': '+esc(bebe(t,x.bebe)):''}.`,beb?'good':'');t._pago=1;t._sob=x.sob;if(x.livre)t._livre=1;if(beb){t._livre=1;gasta(t,j)}try{if(!x.bebe)lancar(t,id,0,0,ids)}finally{t._pago=0;delete t._sob;t._livre=0;if(t.sacado)delete t.sacado[it];t.guardar=g;t.meta=m}
   if(x.consome){const i=f.equip.indexOf(it);if(i>=0){f.equip.splice(i,1);saveFicha(f.id)}}else t.usoDia={...(t.usoDia||{}),['it:'+it+':'+id]:itUso(t,x,id)+1};persistTokens();render()}
